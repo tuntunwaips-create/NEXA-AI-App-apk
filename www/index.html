@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#070811" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>NEXA AI — Intelligent Assistant</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="ambient-orb orb-1"></div>
+    <div class="ambient-orb orb-2"></div>
+  </div>
+
+  <div class="app-shell">
+    <!-- Sidebar: Chat History & Navigation -->
+    <aside id="sidebar" class="sidebar" aria-label="Chat History">
+      <div class="sidebar-header">
+        <div class="brand">
+          <div class="brand-icon" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 2L14.8 9.2L22 12L14.8 14.8L12 22L9.2 14.8L2 12L9.2 9.2L12 2Z" />
+            </svg>
+          </div>
+          <span class="brand-title">NEXA AI</span>
+        </div>
+        <button id="closeSidebarBtn" class="icon-btn mobile-only" type="button" aria-label="Close sidebar">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <path d="M18 6L6 18M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="sidebar-actions">
+        <button id="newChatBtn" class="btn-new-chat" type="button">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+            <path d="M12 5v14M5 12h14" />
+          </svg>
+          <span>New Chat</span>
+        </button>
+      </div>
+
+      <div class="history-label">Chat History</div>
+      <div id="chatHistoryList" class="chat-history-list"></div>
+
+      <div class="sidebar-footer">
+        <button id="openSettingsSidebarBtn" class="btn-sidebar-settings" type="button">
+          <span class="btn-sidebar-settings-left">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="3" />
+              <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.79 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
+            </svg>
+            <span>Settings</span>
+          </span>
+          <span id="apiStatusDot" class="api-status-dot" title="Backend Status"></span>
+        </button>
+      </div>
+    </aside>
+
+    <div id="sidebarBackdrop" class="sidebar-backdrop"></div>
+
+    <!-- Main Chat Area -->
+    <main class="main-area">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button id="openSidebarBtn" class="icon-btn mobile-only" type="button" aria-label="Open chat history">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <path d="M3 6h18M3 12h18M3 18h18" />
+            </svg>
+          </button>
+          <button id="modelPillBtn" class="model-pill" type="button" title="Change Gemini model">
+            <span class="model-pill-dot"></span>
+            <span id="activeModelLabel">gemini-3.8-flash</span>
+          </button>
+        </div>
+
+        <div class="topbar-right">
+          <button id="topbarNewChatBtn" class="icon-btn" type="button" aria-label="New Chat" title="New Chat">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+              <path d="M12 5v14M5 12h14" />
+            </svg>
+          </button>
+          <button id="openSettingsTopBtn" class="icon-btn" type="button" aria-label="Settings" title="Settings">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="3" />
+              <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.79 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
+            </svg>
+          </button>
+        </div>
+      </header>
+
+      <section id="chatMessages" class="chat-messages" aria-live="polite">
+        <div id="chatContainer" class="chat-container"></div>
+      </section>
+
+      <footer class="composer-area">
+        <div id="imagePreviewBar" class="image-preview-bar" style="display:none;">
+          <div class="image-preview-chip">
+            <img id="imagePreviewThumb" src="" alt="Selected image preview" />
+            <span id="imagePreviewName" class="image-preview-name">image.png</span>
+            <button id="removeImageBtn" type="button" class="remove-image-btn" aria-label="Remove attached image" title="Remove image">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+                <path d="M18 6L6 18M6 6l12 12" />
+              </svg>
+            </button>
+          </div>
+        </div>
+        <form id="chatForm" class="composer-box">
+          <input id="imageUploadInput" type="file" accept="image/*" hidden />
+          <button id="attachImageBtn" class="btn-image" type="button" aria-label="Upload image" title="Upload image">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="m21.44 11.05-9.19 9.19a6 6 0 0 1-8.49-8.49l8.57-8.57A4 4 0 1 1 18 8.84l-8.59 8.57a2 2 0 0 1-2.83-2.83l8.49-8.48" />
+            </svg>
+          </button>
+          <textarea
+            id="messageInput"
+            class="composer-input"
+            rows="1"
+            placeholder="Message NEXA AI..."
+            aria-label="Message input"
+          ></textarea>
+          <button id="createImageBtn" class="btn-image" type="button" aria-label="Create image" title="Create image with Nano Banana">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/>
+            </svg>
+          </button>
+          <button id="sendBtn" class="btn-send" type="submit" aria-label="Send message">
+            <svg id="sendIcon" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M22 2L11 13" />
+              <path d="M22 2L15 22L11 13L2 9L22 2Z" />
+            </svg>
+          </button>
+        </form>
+        <div class="composer-hint">Attach image to ask/edit • Create images with NEXA Nano Banana</div>
+      </footer>
+    </main>
+  </div>
+
+  <!-- Settings Modal -->
+  <div id="settingsModal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="settingsTitle" class="modal-title">NEXA AI Settings</h2>
+        <button id="closeSettingsBtn" class="icon-btn" type="button" aria-label="Close settings">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <path d="M18 6L6 18M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="modal-body">
+        <div class="form-group">
+          <label class="form-label" for="backendUrlInput">
+            <span>Secure Backend API URL</span>
+            <span id="backendHealthBadge" style="font-size:11.5px;color:#94a3b8;font-weight:500;">Not tested</span>
+          </label>
+          <div class="input-wrap">
+            <input id="backendUrlInput" type="url" class="form-control" placeholder="https://..." autocomplete="off" />
+            <button id="testBackendBtn" class="btn-secondary" type="button" style="flex:0 0 auto;">Test</button>
+          </div>
+          <span class="form-help">Your Gemini API key stays strictly on your Node.js backend server (<code>server.js</code>) and is never exposed in frontend code.</span>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="modelSelect">Primary Gemini Model</label>
+          <select id="modelSelect" class="form-control">
+            <option value="gemini-3.8-flash">Gemini 3.8 Flash (gemini-3.8-flash)</option>
+            <option value="gemini-3.5-flash-lite">Gemini 3.5 Flash-Lite (gemini-3.5-flash-lite)</option>
+            <option value="gemini-3.6-flash">Gemini 3.6 Flash (gemini-3.6-flash)</option>
+            <option value="gemini-2.5-flash-lite">Gemini 2.5 Flash-Lite (gemini-2.5-flash-lite)</option>
+            <option value="custom">Custom Model ID...</option>
+          </select>
+        </div>
+
+        <div id="customModelGroup" class="form-group" style="display:none;">
+          <label class="form-label" for="customModelInput">Custom Model ID</label>
+          <input id="customModelInput" type="text" class="form-control" placeholder="e.g. gemini-3.8-flash" />
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="fallbackModelSelect">Fallback Model (on 503 / Unavailable)</label>
+          <select id="fallbackModelSelect" class="form-control">
+            <option value="auto">Auto Fallback Chain (3.5 Flash-Lite → 3.6 Flash)</option>
+            <option value="gemini-3.5-flash-lite">Gemini 3.5 Flash-Lite (gemini-3.5-flash-lite)</option>
+            <option value="gemini-3.6-flash">Gemini 3.6 Flash (gemini-3.6-flash)</option>
+            <option value="gemini-2.5-flash-lite">Gemini 2.5 Flash-Lite (gemini-2.5-flash-lite)</option>
+            <option value="none">None (Primary Model Only)</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label class="toggle-row" for="autoRetryCheckbox">
+            <div>
+              <div style="font-size:13px;font-weight:600;color:#e2e8f0;">Auto-Retry with Exponential Backoff</div>
+              <div class="form-help">Automatically retries 503 high-demand &amp; 429 rate-limit errors.</div>
+            </div>
+            <input id="autoRetryCheckbox" type="checkbox" checked />
+          </label>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="systemPromptInput">System Instruction</label>
+          <textarea id="systemPromptInput" class="form-control" placeholder="You are NEXA AI, a helpful, concise, and accurate assistant."></textarea>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="temperatureInput">
+            <span>Temperature (Creativity)</span>
+            <span id="temperatureValue">0.7</span>
+          </label>
+          <input id="temperatureInput" type="range" min="0" max="2" step="0.1" value="0.7" class="range-control" />
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="maxTokensSelect">Max Output Tokens</label>
+          <select id="maxTokensSelect" class="form-control">
+            <option value="1024">1,024 tokens</option>
+            <option value="2048">2,048 tokens</option>
+            <option value="4096" selected>4,096 tokens</option>
+            <option value="8192">8,192 tokens</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <span class="form-label">Data &amp; History</span>
+          <div class="settings-actions-row">
+            <button id="exportHistoryBtn" type="button" class="btn-secondary">Export Chats (JSON)</button>
+            <button id="clearHistoryBtn" type="button" class="btn-danger">Clear All Chats</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button id="cancelSettingsBtn" type="button" class="btn-secondary" style="flex:0 0 auto;">Cancel</button>
+        <button id="saveSettingsBtn" type="button" class="btn-primary">Save Settings</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Confirmation Modal (replaces native confirm()) -->
+  <div id="confirmModal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="confirmTitle">
+    <div class="modal-card" style="max-width:400px;">
+      <div class="modal-header">
+        <h2 id="confirmTitle" class="modal-title">Confirm Action</h2>
+      </div>
+      <div class="modal-body">
+        <p id="confirmMessage" style="margin:0;color:#cbd5e1;font-size:14px;"></p>
+      </div>
+      <div class="modal-footer">
+        <button id="confirmCancelBtn" type="button" class="btn-secondary" style="flex:0 0 auto;">Cancel</button>
+        <button id="confirmOkBtn" type="button" class="btn-danger" style="flex:0 0 auto;">Delete</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>

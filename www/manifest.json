@@ -1,0 +1,10 @@
+{
+  "name": "NEXA AI",
+  "short_name": "NEXA AI",
+  "description": "Professional AI Chatbot powered by Google Gemini API",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#070811",
+  "theme_color": "#070811",
+  "orientation": "any"
+}
