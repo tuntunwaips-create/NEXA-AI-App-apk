@@ -1,0 +1,12 @@
+{
+  "appId": "com.nexaai.chatbot",
+  "appName": "NEXA AI",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "https"
+  },
+  "android": {
+    "allowMixedContent": false,
+    "backgroundColor": "#070811"
+  }
+}
